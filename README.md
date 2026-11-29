@@ -103,29 +103,109 @@ Campus-Cycle/
 
 ---
 
-## 🧩 OOP Architecture
+## 🧩 Class Diagram
 
-```
-Sampah (base)
-  ├── SampahPlastik  → 10 poin/kg
-  ├── SampahKertas   → 5 poin/kg
-  └── SampahLogam    → 20 poin/kg
+```mermaid
+classDiagram
+    class Sampah {
+        <<abstract>>
+        +jenis: str
+        +berat: float
+        +hitung_poin()*
+    }
 
-BankSampah
-  ├── tambah_penyetor(penyetor)
-  ├── simpan_setoran(setoran)
-  └── cari_penyetor(nim)
+    class SampahPlastik {
+        +POIN_PER_KG = 10
+        +hitung_poin()
+    }
 
-LayananSetoran
-  ├── buat_setoran()
-  └── hitung_poin()
+    class SampahKertas {
+        +POIN_PER_KG = 5
+        +hitung_poin()
+    }
 
-LeaderboardFakultas
-  └── hitung_peringkat(daftar_penyetor)
+    class SampahLogam {
+        +POIN_PER_KG = 20
+        +hitung_poin()
+    }
 
-KalkulatorKarbon
-  ├── hitung_co2(jenis, berat)
-  └── setara_pohon(total_co2)
+    class Penyetor {
+        +nim: str
+        +nama: str
+        +fakultas: str
+        +total_poin: float
+        +tambah_poin(poin)
+    }
+
+    class ItemSetoran {
+        +sampah: Sampah
+        +subtotal()
+    }
+
+    class Setoran {
+        +nomor: int
+        +penyetor: Penyetor
+        +waktu: datetime
+        +items: list
+        +total_berat()
+        +total_poin()
+    }
+
+    class BankSampah {
+        +nama: str
+        -__penyetor: list
+        -__setoran: list
+        +tambah_penyetor(penyetor)
+        +simpan_setoran(setoran)
+        +cari_penyetor(nim)
+        +nomor_berikutnya()
+    }
+
+    class LayananSetoran {
+        +bank: BankSampah
+        +catat_setoran(nim, sampah)
+    }
+
+    class LeaderboardFakultas {
+        +daftar_peringkat: list
+        +hitung_peringkat(daftar_penyetor)
+        +tampilkan_peringkat()
+    }
+
+    class KalkulatorKarbon {
+        +faktor_co2: dict
+        +hitung_co2(jenis, berat)
+        +hitung_total_co2(items)
+        +setara_pohon(total_co2)
+    }
+
+    class DatabasePostgres {
+        +koneksi
+        +simpan_penyetor(penyetor)
+        +simpan_setoran(setoran)
+        +ambil_semua_penyetor()
+        +tutup_koneksi()
+    }
+
+    Sampah <|-- SampahPlastik
+    Sampah <|-- SampahKertas
+    Sampah <|-- SampahLogam
+
+    ItemSetoran o-- Sampah
+    Setoran "1" *-- "1..*" ItemSetoran
+    Setoran o-- Penyetor
+
+    BankSampah "1" o-- "*" Penyetor
+    BankSampah "1" o-- "*" Setoran
+
+    LayananSetoran --> BankSampah
+    LayananSetoran --> Setoran
+
+    LeaderboardFakultas --> Penyetor
+    KalkulatorKarbon --> ItemSetoran
+
+    DatabasePostgres --> Penyetor
+    DatabasePostgres --> Setoran
 ```
 
 ---
