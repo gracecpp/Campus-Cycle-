@@ -1,164 +1,265 @@
-# Campus Cycle – Bank Sampah Kampus
+# ♻️ Campus Cycle — Bank Sampah Kampus
 
-> Sistem digitalisasi bank sampah kampus berbasis **Pemrograman Berorientasi Objek (OOP)** dengan Python.  
-> Mata Kuliah: Pemrograman Berbasis Objek — UNESA, 2026
-
----
-
-## 👥 Tim Pengembang
-
-| No | Nama | NIM | Bagian |
-|----|------|-----|--------|
-| 1 | Maria Bryghita Sora Gracya | 25032014044 | Layanan setoran, utils, database, ekspor laporan |
-| 2 | Dimas Prabowo Adi Negoro | 25032014068 | Model sampah inti, redeem, analytics, leaderboard |
-| 3 | Raffi Khairan Hidayat | 25032014040 | Model akun & transaksi, GUI Tkinter, CLI, unit testing |
+A **Professional Python OOP project** for managing a campus waste bank system. Built with Python, PostgreSQL, and Tkinter GUI — supporting waste collection, point rewards, carbon tracking, and faculty leaderboards.
 
 ---
 
-## 📋 Deskripsi Aplikasi
+## 🖼️ Preview
 
-**Campus Cycle** adalah aplikasi pencatatan bank sampah kampus yang menggantikan sistem manual berbasis kertas. Mahasiswa dapat menyetorkan sampah terpilah (plastik, kertas, logam) dan mendapatkan poin yang bisa ditukarkan dengan reward kampus.
+<p align="center">
+  <img src="assets/bank_sampah.jpg" alt="Bank Sampah" width="45%"/>
+  &nbsp;&nbsp;
+  <img src="assets/tempat_sampah_kampus.jpg" alt="Tempat Sampah Kampus" width="45%"/>
+</p>
 
-### Fitur Utama
-- ✅ Pendaftaran penyetor berbasis validasi NIM unik
-- ✅ Pencatatan setoran multi-kategori dengan konversi poin otomatis
-- ✅ Antarmuka grafis (GUI Tkinter) tema hijau kampus + logo UNESA
-- ✅ Antarmuka konsol (CLI) untuk operasional cepat
-- ✅ Riwayat setoran bernomor urut secara real-time
-- ✅ Sistem redeem poin & katalog reward kampus
-- ✅ Kalkulator jejak karbon (CO₂)
-- ✅ Papan peringkat (leaderboard) antarfakultas
-- ✅ Ekspor laporan CSV & PDF
-- ✅ Persistensi data ke PostgreSQL
+<p align="center">
+  <img src="assets/logo_unesa.png" alt="Logo UNESA" width="180px"/>
+</p>
 
 ---
 
-## 📁 Struktur Project
+## ⚡ Key Features
+
+| Feature | Detail |
+|---|---|
+| ♻️ Waste Types | Plastik (10 poin/kg), Kertas (5 poin/kg), Logam (20 poin/kg) |
+| 🏆 Leaderboard | Peringkat poin per fakultas secara real-time |
+| 🌱 Carbon Tracker | Kalkulasi CO₂ yang berhasil dicegah + setara pohon |
+| 💾 Database | PostgreSQL untuk menyimpan data penyetor & setoran |
+| 🖥️ GUI | Antarmuka Tkinter yang interaktif |
+| 📄 Export | Ekspor laporan ke PDF menggunakan FPDF |
+
+---
+
+## 📌 Project Overview
+
+**Campus Cycle** adalah sistem manajemen bank sampah berbasis kampus yang dirancang dengan prinsip **Object-Oriented Programming (OOP)** menggunakan Python. Mahasiswa dapat menyetorkan sampah (plastik, kertas, logam) dan mendapatkan poin reward yang dapat diredeem.
+
+Proyek ini bertujuan untuk:
+- Mendorong budaya daur ulang di lingkungan kampus
+- Memberikan insentif berbasis poin kepada mahasiswa
+- Menampilkan kontribusi lingkungan secara nyata (pengurangan CO₂)
+- Memvisualisasikan kompetisi antar-fakultas lewat leaderboard
+
+---
+
+## 🌍 Real-World Impact
+
+Sistem ini dapat mendukung:
+- 🏫 **Kampus ramah lingkungan** melalui pengelolaan sampah terstruktur
+- 📊 **Transparansi data** setoran dan poin mahasiswa
+- 🌿 **Kesadaran lingkungan** lewat kalkulasi CO₂ yang dicegah
+- 🏆 **Gamifikasi daur ulang** lewat sistem poin dan leaderboard antarfakultas
+
+---
+
+## 📂 Project Structure
 
 ```
 Campus-Cycle/
-├── main.py                  # Entry point (mode CLI)
-├── gui.py                   # Entry point (mode GUI, root)
-├── models/
-│   ├── sampah.py            # Abstract class Sampah
-│   ├── jenis_sampah.py      # SampahPlastik, Kertas, Logam
-│   ├── item_setoran.py      # ItemSetoran (dataclass)
-│   ├── penyetor.py          # Class Penyetor (Raffi)
-│   ├── setoran.py           # Class Setoran (Raffi)
-│   └── bank_sampah.py       # Class BankSampah (Raffi)
-├── services/
-│   ├── layanan_setoran.py   # Service layer transaksi
-│   ├── redeem.py            # Sistem tukar poin
-│   ├── analytics.py         # Kalkulator karbon CO₂
-│   └── leaderboard.py       # Papan peringkat fakultas
+│
+├── assets/
+│   ├── bank_sampah.jpg          ← Foto bank sampah kampus
+│   ├── tempat_sampah_kampus.jpg ← Foto tempat sampah kampus
+│   └── logo_unesa.png           ← Logo universitas
+│
 ├── database/
-│   └── db_postgres.py       # Koneksi & persistensi PostgreSQL
+│   ├── __init__.py
+│   └── db_postgres.py           ← Koneksi & operasi PostgreSQL
+│
+├── models/
+│   ├── __init__.py
+│   ├── bank_sampah.py           ← Kelas utama BankSampah
+│   ├── item_setoran.py          ← Item dalam satu setoran
+│   ├── jenis_sampah.py          ← Plastik, Kertas, Logam + Kalkulator CO₂
+│   ├── penyetor.py              ← Data mahasiswa penyetor
+│   ├── sampah.py                ← Base class Sampah
+│   └── setoran.py               ← Transaksi setoran
+│
+├── services/
+│   ├── __init__.py
+│   ├── analytics.py             ← Analitik data setoran
+│   ├── layanan_setoran.py       ← Logika bisnis setoran
+│   ├── leaderboard.py           ← Peringkat per fakultas
+│   └── redeem.py                ← Penukaran poin
+│
 ├── ui/
-│   ├── gui.py               # GUI Tkinter (Raffi)
-│   ├── cli.py               # CLI menu konsol (Raffi)
-│   └── exporter.py          # Ekspor CSV & PDF
-├── utils/
-│   └── format.py            # Format tampilan poin & waktu
-└── tests/
-    ├── test_bank_sampah.py  # Unit test umum
-    └── test_raffi.py        # Unit test bagian Raffi (29 test)
+│   ├── __init__.py
+│   ├── cli.py                   ← Menu CLI interaktif
+│   ├── exporter.py              ← Ekspor laporan PDF
+│   └── gui.py                   ← GUI Tkinter (alternatif)
+│
+├── tests/
+│   ├── __init__.py
+│   ├── test_bank_sampah.py      ← Unit test bank sampah
+│   └── test_raffi.py            ← Unit test tambahan
+│
+├── gui.py                       ← Entry point GUI utama
+├── main.py                      ← Entry point CLI
+├── test_koneksi.py              ← Tes koneksi database
+├── requirements.txt             ← Dependensi Python
+└── README.md                    ← Dokumentasi proyek (kamu di sini!)
 ```
 
 ---
 
-## 🚀 Cara Menjalankan
+## 🧩 OOP Architecture
 
-### Kebutuhan
-- Python 3.10 atau lebih baru
-- Tkinter (sudah bawaan Python)
-- PostgreSQL (opsional, untuk persistensi data)
+```
+Sampah (base)
+  ├── SampahPlastik  → 10 poin/kg
+  ├── SampahKertas   → 5 poin/kg
+  └── SampahLogam    → 20 poin/kg
 
-### Instalasi dependensi opsional
+BankSampah
+  ├── tambah_penyetor(penyetor)
+  ├── simpan_setoran(setoran)
+  └── cari_penyetor(nim)
 
-```bash
-# Untuk ekspor PDF
-pip install fpdf
+LayananSetoran
+  ├── buat_setoran()
+  └── hitung_poin()
 
-# Untuk koneksi PostgreSQL
-pip install psycopg2-binary
+LeaderboardFakultas
+  └── hitung_peringkat(daftar_penyetor)
 
-# Untuk logo PNG (opsional)
-pip install Pillow
+KalkulatorKarbon
+  ├── hitung_co2(jenis, berat)
+  └── setara_pohon(total_co2)
 ```
 
-### Jalankan GUI (Antarmuka Grafis)
+---
+
+## 🌱 Carbon Tracker — Faktor CO₂
+
+| Jenis Sampah | Faktor CO₂ (kg CO₂/kg) |
+|---|---|
+| Logam | 4.0 |
+| Plastik | 1.5 |
+| Kertas | 0.9 |
+| Organik | 0.5 |
+| Kaca | 0.3 |
+
+> 1 pohon menyerap rata-rata **21 kg CO₂/tahun** — digunakan sebagai dasar konversi.
+
+---
+
+## ⚙️ Setup & Installation
+
+### 1. Clone Repository
 
 ```bash
-python ui/gui.py
+git clone https://github.com/gracecpp/Campus-Cycle-.git
+cd Campus-Cycle-
 ```
 
-### Jalankan CLI (Antarmuka Konsol)
+### 2. Buat Virtual Environment (Disarankan)
+
+```bash
+# macOS / Linux
+python3 -m venv venv
+source venv/bin/activate
+
+# Windows
+python -m venv venv
+venv\Scripts\activate
+```
+
+### 3. Install Dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+### 4. Setup Database PostgreSQL
+
+Pastikan PostgreSQL sudah berjalan, lalu buat database dan tabel:
+
+```sql
+CREATE DATABASE campuscycle;
+
+\c campuscycle
+
+CREATE TABLE penyetor (
+    nim VARCHAR(20) PRIMARY KEY,
+    nama VARCHAR(100),
+    fakultas VARCHAR(100),
+    total_point FLOAT DEFAULT 0
+);
+
+CREATE TABLE setoran (
+    id SERIAL PRIMARY KEY,
+    nim VARCHAR(20),
+    waktu TIMESTAMP,
+    detail_sampah TEXT,
+    total_berat FLOAT,
+    total_point FLOAT
+);
+```
+
+> Default koneksi: `host=127.0.0.1`, `user=postgres`, `password=081207`, `port=5432`
+
+---
+
+## 🚀 How to Run
+
+### Option A — GUI (Tkinter)
+
+```bash
+python gui.py
+```
+
+### Option B — CLI Interaktif
 
 ```bash
 python main.py
 ```
 
-### Jalankan Unit Test
+### Option C — Tes Koneksi Database
 
 ```bash
-# Test bagian Raffi (29 test)
-python -m unittest tests.test_raffi -v
+python test_koneksi.py
+```
 
-# Test umum
-python -m unittest tests.test_bank_sampah -v
+### Option D — Unit Testing
 
-# Semua test
-python -m unittest discover tests -v
+```bash
+python -m pytest tests/
 ```
 
 ---
 
-## 🖥️ Tampilan GUI
+## 🛠️ Technologies Used
 
-GUI menggunakan tema **hijau kampus** dengan 4 tab operasional:
-
-| Tab | Fungsi |
-|-----|--------|
-| **Daftar Penyetor** | Daftarkan mahasiswa baru (NIM, Nama, Fakultas) |
-| **Catat Setoran** | Input berat sampah per kategori |
-| **Penyetor & Poin** | Tabel seluruh penyetor dan saldo poin |
-| **Riwayat Setoran** | Histori semua transaksi setoran |
-
----
-
-## ⚙️ Konsep OOP yang Diterapkan
-
-| Konsep | Implementasi |
-|--------|-------------|
-| **Encapsulation** | Atribut `__nim`, `__nama`, `__total_poin` pada `Penyetor`; `__items` pada `Setoran` |
-| **Abstraction** | Abstract class `Sampah` dengan `@abstractmethod hitung_poin()` |
-| **Inheritance** | `SampahPlastik`, `SampahKertas`, `SampahLogam` → inherit `Sampah` |
-| **Polymorphism** | `hitung_poin()` berbeda-beda per jenis sampah |
-| **Dataclass** | `ItemSetoran` menggunakan `@dataclass` |
-| **Exception Handling** | `ValueError` di setiap validasi input |
-| **Module/Package** | Struktur `models/`, `services/`, `ui/`, `utils/`, `tests/` |
+| Tool | Kegunaan |
+|---|---|
+| Python 3 | Bahasa pemrograman utama |
+| Tkinter | GUI antarmuka grafis |
+| PostgreSQL | Database penyimpanan data |
+| psycopg2 | Koneksi Python ke PostgreSQL |
+| FPDF | Ekspor laporan ke PDF |
+| Pillow | Pemrosesan gambar di GUI |
+| unittest | Unit testing |
 
 ---
 
-## 📊 Konversi Poin
+## 📄 License
 
-| Jenis Sampah | Poin per kg |
-|-------------|-------------|
-| Logam | 20 poin |
-| Plastik | 10 poin |
-| Kertas | 5 poin |
+This project is licensed under the **MIT License** — feel free to use, modify, and share.
 
 ---
 
-## 🤖 Penggunaan AI
+## 🙋 Author
 
-Pengembangan proyek ini dibantu oleh **AI (Antigravity / Google DeepMind)** untuk:
-- Pembuatan kerangka kode (scaffolding) `gui.py`, `cli.py`, `test_raffi.py`
-- Debugging bug constructor `Setoran`
-- Review struktur OOP dan saran penambahan `fakultas` pada `Penyetor`
+**Raffi Khairan Hidayat**
 
-Seluruh kode dipahami, diuji, dan dapat dijelaskan oleh anggota tim.
+- GitHub: [@rapfii](https://github.com/rapfii)
+- LinkedIn: [raffi-khairan-hidayat](https://www.linkedin.com/in/raffi-khairan-hidayat)
+
+**Collaborator**
+
+- GitHub: [@gracecpp](https://github.com/gracecpp)
 
 ---
 
-*Universitas Negeri Surabaya (UNESA) — Prodi S1 Kecerdasan Artifisial — 2026*
+> ⭐ Jika proyek ini bermanfaat, jangan lupa kasih bintang!
