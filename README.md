@@ -329,16 +329,13 @@ This project is licensed under the **MIT License** — feel free to use, modify,
 
 ---
 
-## 🙋 Author
+## 👥 Tim Pengembang
 
-**Raffi Khairan Hidayat**
-
-- GitHub: [@rapfii](https://github.com/rapfii)
-- LinkedIn: [raffi-khairan-hidayat](https://www.linkedin.com/in/raffi-khairan-hidayat)
-
-**Collaborator**
-
-- GitHub: [@gracecpp](https://github.com/gracecpp)
+| Nama | NIM | GitHub |
+|---|---|---|
+| Maria Bryghita Sora Gracya | 25032014044 | [@gracecpp](https://github.com/gracecpp) |
+| Dimas Prabowo Adi Negoro | 25032014068 | [@dimasprabowoadi](https://github.com/dimasprabowoadi) |
+| Raffi Khairan Hidayat | 25032014040 | [@rapfii](https://github.com/rapfii) |
 
 ---
 
