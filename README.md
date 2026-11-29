@@ -1,6 +1,11 @@
 # ♻️ Campus Cycle — Bank Sampah Kampus
 
-A **Professional Python OOP project** for managing a campus waste bank system. Built with Python, PostgreSQL, and Tkinter GUI — supporting waste collection, point rewards, carbon tracking, and faculty leaderboards.
+![Python](https://img.shields.io/badge/Python-3.10+-3776AB?logo=python&logoColor=white)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-16-336791?logo=postgresql&logoColor=white)
+![Tkinter](https://img.shields.io/badge/GUI-Tkinter-green)
+![License](https://img.shields.io/badge/License-MIT-brightgreen)
+
+Sistem manajemen **Bank Sampah Kampus** berbasis Python OOP. Mahasiswa menyetorkan sampah, mendapat poin, dan bisa melihat leaderboard antar-fakultas. Dilengkapi GUI Tkinter, database PostgreSQL, kalkulasi CO₂, dan ekspor laporan PDF.
 
 ---
 
@@ -18,22 +23,22 @@ A **Professional Python OOP project** for managing a campus waste bank system. B
 
 ---
 
-## ⚡ Key Features
+## ⚡ Fitur Utama
 
-| Feature | Detail |
+| Fitur | Detail |
 |---|---|
-| ♻️ Waste Types | Plastik (10 poin/kg), Kertas (5 poin/kg), Logam (20 poin/kg) |
+| ♻️ Jenis Sampah | Plastik (10 poin/kg), Kertas (5 poin/kg), Logam (20 poin/kg) |
 | 🏆 Leaderboard | Peringkat poin per fakultas secara real-time |
 | 🌱 Carbon Tracker | Kalkulasi CO₂ yang berhasil dicegah + setara pohon |
 | 💾 Database | PostgreSQL untuk menyimpan data penyetor & setoran |
-| 🖥️ GUI | Antarmuka Tkinter yang interaktif |
+| 🖥️ GUI | Antarmuka Tkinter bertema green campus |
 | 📄 Export | Ekspor laporan ke PDF menggunakan FPDF |
 
 ---
 
-## 📌 Project Overview
+## 📌 Deskripsi Proyek
 
-**Campus Cycle** adalah sistem manajemen bank sampah berbasis kampus yang dirancang dengan prinsip **Object-Oriented Programming (OOP)** menggunakan Python. Mahasiswa dapat menyetorkan sampah (plastik, kertas, logam) dan mendapatkan poin reward yang dapat diredeem.
+**Campus Cycle** adalah sistem manajemen bank sampah berbasis kampus yang dirancang dengan prinsip **Object-Oriented Programming (OOP)** menggunakan Python. Mahasiswa dapat menyetorkan sampah (plastik, kertas, logam) dan mendapatkan poin reward.
 
 Proyek ini bertujuan untuk:
 - Mendorong budaya daur ulang di lingkungan kampus
@@ -41,64 +46,60 @@ Proyek ini bertujuan untuk:
 - Menampilkan kontribusi lingkungan secara nyata (pengurangan CO₂)
 - Memvisualisasikan kompetisi antar-fakultas lewat leaderboard
 
----
-
-## 🌍 Real-World Impact
-
-Sistem ini dapat mendukung:
-- 🏫 **Kampus ramah lingkungan** melalui pengelolaan sampah terstruktur
-- 📊 **Transparansi data** setoran dan poin mahasiswa
-- 🌿 **Kesadaran lingkungan** lewat kalkulasi CO₂ yang dicegah
-- 🏆 **Gamifikasi daur ulang** lewat sistem poin dan leaderboard antarfakultas
+> **Mata Kuliah:** Pemrograman Berorientasi Objek
+> **Institusi:** Universitas Negeri Surabaya (UNESA)
 
 ---
 
-## 📂 Project Structure
+## 📂 Struktur Proyek
 
 ```
 Campus-Cycle/
 │
 ├── assets/
-│   ├── bank_sampah.jpg          ← Foto bank sampah kampus
-│   ├── tempat_sampah_kampus.jpg ← Foto tempat sampah kampus
-│   └── logo_unesa.png           ← Logo universitas
+│   ├── bank_sampah.jpg          <- Foto bank sampah kampus
+│   ├── tempat_sampah_kampus.jpg <- Foto tempat sampah kampus
+│   └── logo_unesa.png           <- Logo universitas
 │
 ├── database/
 │   ├── __init__.py
-│   └── db_postgres.py           ← Koneksi & operasi PostgreSQL
+│   └── db_postgres.py           <- Koneksi & operasi PostgreSQL
 │
 ├── models/
 │   ├── __init__.py
-│   ├── bank_sampah.py           ← Kelas utama BankSampah
-│   ├── item_setoran.py          ← Item dalam satu setoran
-│   ├── jenis_sampah.py          ← Plastik, Kertas, Logam + Kalkulator CO₂
-│   ├── penyetor.py              ← Data mahasiswa penyetor
-│   ├── sampah.py                ← Base class Sampah
-│   └── setoran.py               ← Transaksi setoran
+│   ├── bank_sampah.py           <- Kelas utama BankSampah
+│   ├── item_setoran.py          <- Item dalam satu setoran
+│   ├── jenis_sampah.py          <- Plastik, Kertas, Logam + Kalkulator CO2
+│   ├── penyetor.py              <- Data mahasiswa penyetor
+│   ├── sampah.py                <- Base class Sampah
+│   └── setoran.py               <- Transaksi setoran
 │
 ├── services/
 │   ├── __init__.py
-│   ├── analytics.py             ← Analitik data setoran
-│   ├── layanan_setoran.py       ← Logika bisnis setoran
-│   ├── leaderboard.py           ← Peringkat per fakultas
-│   └── redeem.py                ← Penukaran poin
+│   ├── analytics.py             <- Analitik data setoran
+│   ├── layanan_setoran.py       <- Logika bisnis setoran
+│   ├── leaderboard.py           <- Peringkat per fakultas
+│   └── redeem.py                <- Penukaran poin
 │
 ├── ui/
 │   ├── __init__.py
-│   ├── cli.py                   ← Menu CLI interaktif
-│   ├── exporter.py              ← Ekspor laporan PDF
-│   └── gui.py                   ← GUI Tkinter (alternatif)
+│   ├── cli.py                   <- Menu CLI interaktif
+│   └── exporter.py              <- Ekspor laporan PDF
 │
 ├── tests/
 │   ├── __init__.py
-│   ├── test_bank_sampah.py      ← Unit test bank sampah
-│   └── test_raffi.py            ← Unit test tambahan
+│   ├── test_bank_sampah.py      <- Unit test bank sampah
+│   └── test_raffi.py            <- Unit test tambahan
 │
-├── gui.py                       ← Entry point GUI utama
-├── main.py                      ← Entry point CLI
-├── test_koneksi.py              ← Tes koneksi database
-├── requirements.txt             ← Dependensi Python
-└── README.md                    ← Dokumentasi proyek (kamu di sini!)
+├── utils/
+│   ├── __init__.py
+│   └── format.py                <- Helper format poin & output
+│
+├── gui.py                       <- Entry point GUI utama
+├── main.py                      <- Entry point CLI
+├── requirements.txt             <- Dependensi Python
+├── .gitignore                   <- File yang dikecualikan dari git
+└── README.md                    <- Dokumentasi proyek (kamu di sini!)
 ```
 
 ---
@@ -224,7 +225,7 @@ classDiagram
 
 ---
 
-## ⚙️ Setup & Installation
+## ⚙️ Setup & Instalasi
 
 ### 1. Clone Repository
 
@@ -277,53 +278,47 @@ CREATE TABLE setoran (
 );
 ```
 
-> Default koneksi: `host=127.0.0.1`, `user=postgres`, `password=081207`, `port=5432`
+> Sesuaikan `host`, `user`, `password`, dan `port` di `database/db_postgres.py` dengan konfigurasi PostgreSQL lokal kamu.
 
 ---
 
-## 🚀 How to Run
+## 🚀 Cara Menjalankan
 
-### Option A — GUI (Tkinter)
+### GUI (Tkinter)
 
 ```bash
 python gui.py
 ```
 
-### Option B — CLI Interaktif
+### CLI Interaktif
 
 ```bash
 python main.py
 ```
 
-### Option C — Tes Koneksi Database
+### Unit Testing
 
 ```bash
-python test_koneksi.py
-```
-
-### Option D — Unit Testing
-
-```bash
-python -m pytest tests/
+python -m unittest discover tests/
 ```
 
 ---
 
-## 🛠️ Technologies Used
+## 🛠️ Teknologi yang Digunakan
 
 | Tool | Kegunaan |
 |---|---|
 | Python 3 | Bahasa pemrograman utama |
 | Tkinter | GUI antarmuka grafis |
 | PostgreSQL | Database penyimpanan data |
-| psycopg2 | Koneksi Python ke PostgreSQL |
-| FPDF | Ekspor laporan ke PDF |
+| psycopg2-binary | Koneksi Python ke PostgreSQL |
+| fpdf | Ekspor laporan ke PDF |
 | Pillow | Pemrosesan gambar di GUI |
 | unittest | Unit testing |
 
 ---
 
-## 📄 License
+## 📄 Lisensi
 
 This project is licensed under the **MIT License** — feel free to use, modify, and share.
 
