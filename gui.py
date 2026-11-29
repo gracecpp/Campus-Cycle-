@@ -26,7 +26,7 @@ ASSETS = os.path.join(os.path.dirname(__file__), "assets")
 class AplikasiBankSampah(tk.Tk):
     def __init__(self):
         super().__init__()
-        self.title("Campus Cycle — Bank Sampah Kampus")
+        self.title("Campus Cycle - Bank Sampah Kampus")
         self.geometry("720x520")
         self.minsize(640, 460)
         self.configure(bg=BG)
@@ -115,7 +115,7 @@ class AplikasiBankSampah(tk.Tk):
         center.pack(side="left", expand=True)
         tk.Label(center, text="Campus Cycle", font=("Segoe UI", 18, "bold"),
                  bg=PRIMARY, fg=WHITE).pack()
-        tk.Label(center, text="Bank Sampah Kampus — UNESA",
+        tk.Label(center, text="Bank Sampah Kampus - UNESA",
                  font=("Segoe UI", 9), bg=PRIMARY, fg=ACCENT).pack()
 
         # logo UNESA (kanan)
@@ -168,7 +168,7 @@ class AplikasiBankSampah(tk.Tk):
         self.combo_penyetor.grid(row=0, column=1, pady=6, padx=12)
 
         for i, (jenis, kelas) in enumerate(JENIS_SAMPAH.items(), start=1):
-            ttk.Label(tab, text=f"Berat {jenis} (kg) — {kelas.POIN_PER_KG} poin/kg").grid(
+            ttk.Label(tab, text=f"Berat {jenis} (kg) - {kelas.POIN_PER_KG} poin/kg").grid(
                 row=i, column=0, sticky="w", pady=6)
             e = ttk.Entry(tab, width=32)
             e.insert(0, "0")
@@ -251,7 +251,7 @@ class AplikasiBankSampah(tk.Tk):
 
     def refresh(self):
         penyetor = self.bank.daftar_penyetor
-        self.combo_penyetor["values"] = [f"{p.nim} — {p.nama}" for p in penyetor]
+        self.combo_penyetor["values"] = [f"{p.nim} - {p.nama}" for p in penyetor]
 
         self.tabel_penyetor.delete(*self.tabel_penyetor.get_children())
         for p in penyetor:
