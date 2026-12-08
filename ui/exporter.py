@@ -41,14 +41,14 @@ class ExporterLaporan:
             f"Total Setoran: {len(daftar_setoran)} kali",
             f"Total Berat Sampah: {total_berat} kg",
             f"Total Poin: {total_poin}",
-            "--------------------------------------------------",
+            "",
             "Daftar Riwayat Setoran:",
         ]
 
         for s in daftar_setoran:
             baris_laporan.append(
                 f"{s.nomor}. {s.waktu} - {s.penyetor.nim} - {s.penyetor.nama} - "
-                f"Total Berat: {s.total_berat()}kg --> poin: {s.total_poin()}"
+                f"Total Berat: {s.total_berat()}kg, Poin: {s.total_poin()}"
             )
 
         try:

@@ -22,7 +22,7 @@ class MenuBankSampah:
         print()
 
         while True:
-            print("-------- MENU --------")
+            print("MENU")
             print("1. Daftar Penyetor Baru")
             print("2. Catat Setoran Sampah")
             print("3. Lihat Daftar Penyetor")
@@ -30,7 +30,7 @@ class MenuBankSampah:
             print("5. Statistik")
             print("6. Cari Penyetor")
             print("0. Keluar")
-            print("----------------------")
+            print()
 
             pilihan = input("Pilih menu: ").strip()
 
@@ -54,7 +54,7 @@ class MenuBankSampah:
             print()
 
     def menu_daftar(self):
-        print("\n--- Daftar Penyetor Baru ---")
+        print("\nDaftar Penyetor Baru")
         nim = input("NIM: ").strip()
         nama = input("Nama: ").strip()
         fakultas = input("Fakultas (kosongkan = Umum): ").strip() or "Umum"
@@ -69,7 +69,7 @@ class MenuBankSampah:
             print(f"Gagal: {e}")
 
     def menu_setor(self):
-        print("\n--- Catat Setoran ---")
+        print("\nCatat Setoran")
 
         if not self.bank.daftar_penyetor:
             print("Belum ada penyetor. Daftarkan dulu.")
@@ -113,7 +113,7 @@ class MenuBankSampah:
             print(f"Gagal: {e}")
 
     def menu_lihat_penyetor(self):
-        print("\n--- Daftar Penyetor ---")
+        print("\nDaftar Penyetor")
         daftar = self.bank.daftar_penyetor
         if not daftar:
             print("Belum ada penyetor.")
@@ -128,7 +128,7 @@ class MenuBankSampah:
         print(f"\nTotal poin semua: {format_poin(total)}")
 
     def menu_riwayat(self):
-        print("\n--- Riwayat Setoran ---")
+        print("\nRiwayat Setoran")
         daftar = self.bank.daftar_setoran
         if not daftar:
             print("Belum ada setoran.")
@@ -139,7 +139,7 @@ class MenuBankSampah:
             print(f"#{s.nomor} {s.waktu} | {s.penyetor.nama} | {isi} | {format_poin(s.total_poin())}")
 
     def menu_statistik(self):
-        print("\n--- Statistik ---")
+        print("\nStatistik")
         daftar_p = self.bank.daftar_penyetor
         daftar_s = self.bank.daftar_setoran
 
@@ -156,7 +156,7 @@ class MenuBankSampah:
             print(f"Penyetor terbaik: {terbaik.nama} ({format_poin(terbaik.total_poin)})")
 
     def menu_cari(self):
-        print("\n--- Cari Penyetor ---")
+        print("\nCari Penyetor")
         nim = input("Masukkan NIM: ").strip()
         p = self.bank.cari_penyetor(nim)
         if p is None:

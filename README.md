@@ -93,6 +93,7 @@ Campus-Cycle/
 │
 ├── utils/
 │   ├── __init__.py
+│   ├── data_unesa.py            <- Daftar fakultas dan 110 prodi UNESA
 │   └── format.py                <- Helper format poin & output
 │
 ├── gui.py                       <- Entry point GUI utama

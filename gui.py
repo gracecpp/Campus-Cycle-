@@ -9,16 +9,16 @@ from models.jenis_sampah import JENIS_SAMPAH
 from models.penyetor import Penyetor
 from services.layanan_setoran import LayananSetoran
 from utils.format import format_poin
+from utils.data_unesa import PRODI_UNESA
 
-# ── Palet warna green campus ──────────────────────────────────────────────────
-BG        = "#f0f7f0"      # background utama
-PRIMARY   = "#2e7d32"      # hijau tua (header, tombol)
-SECONDARY = "#4caf50"      # hijau tengah
-ACCENT    = "#a5d6a7"      # hijau muda (hover / strip)
+# Warna aplikasi
+BG        = "#f0f7f0"      # latar
+PRIMARY   = "#2e7d32"      # header dan tombol
+SECONDARY = "#4caf50"      # tombol aktif dan tab
+ACCENT    = "#a5d6a7"      # subjudul dan baris terpilih
 WHITE     = "#ffffff"
 TEXT_DARK = "#1b5e20"
 TEXT_GRAY = "#555555"
-# ─────────────────────────────────────────────────────────────────────────────
 
 ASSETS = os.path.join(os.path.dirname(__file__), "assets")
 
@@ -26,7 +26,7 @@ ASSETS = os.path.join(os.path.dirname(__file__), "assets")
 class AplikasiBankSampah(tk.Tk):
     def __init__(self):
         super().__init__()
-        self.title("Campus Cycle - Bank Sampah Kampus")
+        self.title("Campus Cycle (Bank Sampah Kampus)")
         self.geometry("720x520")
         self.minsize(640, 460)
         self.configure(bg=BG)
@@ -42,7 +42,7 @@ class AplikasiBankSampah(tk.Tk):
         self._buat_body()
         self.refresh()
 
-    # ── Style ttk ──────────────────────────────────────────────────────────────
+    # Gaya tampilan
     def _build_style(self):
         s = ttk.Style(self)
         s.theme_use("clam")
@@ -81,7 +81,7 @@ class AplikasiBankSampah(tk.Tk):
         s.configure("Status.TLabel", background=PRIMARY, foreground=WHITE,
                     font=("Segoe UI", 9), anchor="center", padding=[0, 4])
 
-    # ── Gambar ─────────────────────────────────────────────────────────────────
+    # Gambar
     def _load_images(self):
         self._img_recycle = self._load_img("recycle_icon.png", (40, 40))
         self._img_unesa   = self._load_img("logo_unesa.png",   (48, 48))
@@ -96,7 +96,7 @@ class AplikasiBankSampah(tk.Tk):
         except Exception:
             return None
 
-    # ── Header ─────────────────────────────────────────────────────────────────
+    # Header
     def _buat_header(self):
         hdr = tk.Frame(self, bg=PRIMARY, height=70)
         hdr.pack(fill="x")
@@ -115,7 +115,7 @@ class AplikasiBankSampah(tk.Tk):
         center.pack(side="left", expand=True)
         tk.Label(center, text="Campus Cycle", font=("Segoe UI", 18, "bold"),
                  bg=PRIMARY, fg=WHITE).pack()
-        tk.Label(center, text="Bank Sampah Kampus - UNESA",
+        tk.Label(center, text="Bank Sampah Kampus - Universitas Negeri Surabaya",
                  font=("Segoe UI", 9), bg=PRIMARY, fg=ACCENT).pack()
 
         # logo UNESA (kanan)
@@ -125,7 +125,7 @@ class AplikasiBankSampah(tk.Tk):
             tk.Label(hdr, text="UNESA", font=("Segoe UI", 11, "bold"),
                      bg=PRIMARY, fg=ACCENT).pack(side="right", padx=14)
 
-    # ── Body (notebook) ────────────────────────────────────────────────────────
+    # Isi tab
     def _buat_body(self):
         notebook = ttk.Notebook(self)
         notebook.pack(fill="both", expand=True, padx=10, pady=8)
@@ -147,21 +147,32 @@ class AplikasiBankSampah(tk.Tk):
         self.status = ttk.Label(self, style="Status.TLabel")
         self.status.pack(fill="x")
 
-    # ── Tab 1: Daftar ──────────────────────────────────────────────────────────
+    # Tab 1: Daftar
     def buat_tab_daftar(self, tab):
-        for i, (lbl, attr) in enumerate([("NIM", "entry_nim"),
-                                          ("Nama", "entry_nama"),
-                                          ("Fakultas", "entry_fakultas")]):
+        for i, lbl in enumerate(["NIM", "Nama", "Fakultas", "Prodi"]):
             ttk.Label(tab, text=lbl).grid(row=i, column=0, sticky="w", pady=6)
-            e = ttk.Entry(tab, width=32)
-            e.grid(row=i, column=1, pady=6, padx=12)
-            setattr(self, attr, e)
+
+        self.entry_nim = ttk.Entry(tab, width=32)
+        self.entry_nim.grid(row=0, column=1, pady=6, padx=12, sticky="we")
+        self.entry_nama = ttk.Entry(tab, width=32)
+        self.entry_nama.grid(row=1, column=1, pady=6, padx=12, sticky="we")
+
+        self.entry_fakultas = ttk.Combobox(tab, state="readonly", width=48,
+                                           values=list(PRODI_UNESA))
+        self.entry_fakultas.grid(row=2, column=1, pady=6, padx=12)
+        self.combo_prodi = ttk.Combobox(tab, state="readonly", width=48)
+        self.combo_prodi.grid(row=3, column=1, pady=6, padx=12)
+        self.entry_fakultas.bind("<<ComboboxSelected>>", self.isi_prodi)
 
         ttk.Button(tab, text="✔  Daftarkan", style="Green.TButton",
-                   command=self.daftar_penyetor).grid(row=3, column=1, sticky="w",
+                   command=self.daftar_penyetor).grid(row=4, column=1, sticky="w",
                                                        padx=12, pady=12)
 
-    # ── Tab 2: Setor ───────────────────────────────────────────────────────────
+    def isi_prodi(self, event=None):
+        self.combo_prodi.set("")
+        self.combo_prodi["values"] = PRODI_UNESA.get(self.entry_fakultas.get(), [])
+
+    # Tab 2: Setor
     def buat_tab_setor(self, tab):
         ttk.Label(tab, text="Penyetor").grid(row=0, column=0, sticky="w", pady=6)
         self.combo_penyetor = ttk.Combobox(tab, state="readonly", width=30)
@@ -180,7 +191,7 @@ class AplikasiBankSampah(tk.Tk):
                                                       column=1, sticky="w",
                                                       padx=12, pady=12)
 
-    # ── Tab 3: Penyetor ────────────────────────────────────────────────────────
+    # Tab 3: Penyetor
     def buat_tab_penyetor(self, tab):
         self.tabel_penyetor = ttk.Treeview(
             tab, columns=("nim","nama","fakultas","poin"), show="headings")
@@ -190,7 +201,7 @@ class AplikasiBankSampah(tk.Tk):
             self.tabel_penyetor.column(col, width=w)
         self.tabel_penyetor.pack(fill="both", expand=True)
 
-    # ── Tab 4: Riwayat ─────────────────────────────────────────────────────────
+    # Tab 4: Riwayat
     def buat_tab_riwayat(self, tab):
         self.tabel_riwayat = ttk.Treeview(
             tab, columns=("no","penyetor","isi","poin"), show="headings")
@@ -200,7 +211,7 @@ class AplikasiBankSampah(tk.Tk):
             self.tabel_riwayat.column(col, width=w)
         self.tabel_riwayat.pack(fill="both", expand=True)
 
-    # ── Aksi ───────────────────────────────────────────────────────────────────
+    # Aksi
     def daftar_penyetor(self):
         nim      = self.entry_nim.get().strip()
         nama     = self.entry_nama.get().strip()
@@ -215,8 +226,10 @@ class AplikasiBankSampah(tk.Tk):
             messagebox.showerror("Error", str(e))
             return
         messagebox.showinfo("Berhasil", f"{nama} berhasil didaftarkan. ✔")
-        for e in (self.entry_nim, self.entry_nama, self.entry_fakultas):
-            e.delete(0, tk.END)
+        self.entry_nim.delete(0, tk.END)
+        self.entry_nama.delete(0, tk.END)
+        self.entry_fakultas.set("")
+        self.isi_prodi()
         self.refresh()
 
     def simpan_setoran(self):
