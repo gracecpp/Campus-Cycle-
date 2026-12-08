@@ -88,8 +88,7 @@ Campus-Cycle/
 │
 ├── tests/
 │   ├── __init__.py
-│   ├── test_bank_sampah.py      <- Unit test bank sampah
-│   └── test_raffi.py            <- Unit test tambahan
+│   └── test_bank_sampah.py      <- Unit test bank sampah
 │
 ├── utils/
 │   ├── __init__.py
