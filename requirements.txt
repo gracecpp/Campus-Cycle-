@@ -1,3 +1,9 @@
 psycopg2-binary
 fpdf
 Pillow
+psycopg2-binary
+fpdf
+Pillow
+opencv-python
+pyzbar
+customtkinter
